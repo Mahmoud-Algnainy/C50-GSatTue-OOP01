@@ -20,15 +20,29 @@
             //    public string Description; public double Weight; public decimal DeliveryFee;
 
             //}
-        // a) Identify at least three problems with this design from an encapsulation perspective.
-        //answer: 1- no validation, 2- user can put any values, 3- no Data Hiding.
+            // a) Identify at least three problems with this design from an encapsulation perspective.
+            //answer: 1- no validation, 2- user can put any values, 3- no Data Hiding.
 
 
-        // b) How can private fields and public properties improve this design?
-        //answer: 1- private fields can hide the data from outside access, 
-        //        2- public properties and use setters and getters to control read and write access, allowing for validation using if statements.
+            // b) How can private fields and public properties improve this design?
+            //answer: 1- private fields can hide the data from outside access, 
+            //        2- public properties and use setters and getters to control read and write access, allowing for validation using if statements.
 
-        #endregion
+            #endregion
+
+            //Part 02 : Practical
+            #region Question 03
+            //public struct Shipment
+            DeliveryAddress original = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+
+            DeliveryAddress copy = original;        
+            copy.Street = "Makram Ebeid Street";  
+            copy.BuildingNumber = 20;
+
+            Console.WriteLine($"Original Address: {original.GetFullAddress()}");
+            Console.WriteLine($"Copied Address: {copy.GetFullAddress()}");
+
+            #endregion
+        }
     }
-}
 }
