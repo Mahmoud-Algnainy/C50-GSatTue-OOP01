@@ -45,12 +45,67 @@
             #endregion
             #region Question 02
             //Ceate a Shipment struct
-            DeliveryAddress address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
-            Shipment s = new Shipment("SH-101", "Laptop", 3, 100, address);
+            DeliveryCenter center = new DeliveryCenter();
+            bool isValid;
 
-            s.Weight = -5;              
-            s.UpdateDeliveryFee(-10);   
-            s.PrintShipment();          
+            for (int i = 1; i <= 3; i++)
+            {
+                Console.WriteLine($"Enter Shipment {i} Data");
+
+                Console.Write("Tracking Code: ");
+                string code = Console.ReadLine() ?? "";
+
+                Console.Write("Description: ");
+                string description = Console.ReadLine() ?? "";
+
+                double weight;
+                do
+                {
+                    Console.Write("Weight: ");
+                    isValid = double.TryParse(Console.ReadLine(), out weight) && weight > 0;
+                } while (!isValid);
+
+                decimal fee;
+                do
+                {
+                    Console.Write("Delivery Fee: ");
+                    isValid = decimal.TryParse(Console.ReadLine(), out fee) && fee > 0;
+                } while (!isValid);
+
+                Console.Write("City: ");
+                string city = Console.ReadLine() ?? "";
+
+                Console.Write("Street: ");
+                string street = Console.ReadLine() ?? "";
+
+                int building;
+                do
+                {
+                    Console.Write("Building Number: ");
+                    isValid = int.TryParse(Console.ReadLine(), out building) && building > 0;
+                } while (!isValid);
+
+                DeliveryAddress address = new DeliveryAddress(city, street, building);
+                Shipment shipment = new Shipment(code, description, weight, fee, address);
+
+                if (center.AddShipment(shipment))
+                    Console.WriteLine("\nShipment added successfully.\n");
+                else
+                    Console.WriteLine("\nDelivery center is full.\n");
+
+                shipment.PrintShipment();
+                Console.WriteLine();
+            }
+
+            // Struct copy test
+            DeliveryAddress original = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            DeliveryAddress copy = original;
+            copy.Street = "Makram Ebeid Street";
+            copy.BuildingNumber = 20;
+
+            
+            Console.WriteLine($"Original Address: {original.GetFullAddress()}");
+            Console.WriteLine($"Copied Address: {copy.GetFullAddress()}");
             #endregion
         }
     }
