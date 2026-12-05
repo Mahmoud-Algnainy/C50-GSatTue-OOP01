@@ -14,6 +14,21 @@
             //answer: The original variable is affected because its a (class) type . a new modified copy affects the original object.
 
             #endregion
-        }
+            #region Question 02
+            //public struct Shipment
+            //{
+            //    public string Description; public double Weight; public decimal DeliveryFee;
+
+            //}
+        // a) Identify at least three problems with this design from an encapsulation perspective.
+        //answer: 1- no validation, 2- user can put any values, 3- no Data Hiding.
+
+
+        // b) How can private fields and public properties improve this design?
+        //answer: 1- private fields can hide the data from outside access, 
+        //        2- public properties and use setters and getters to control read and write access, allowing for validation using if statements.
+
+        #endregion
     }
+}
 }
