@@ -31,17 +31,26 @@
             #endregion
 
             //Part 02 : Practical
-            #region Question 03
+            #region Question 01
             //public struct Shipment
-            DeliveryAddress original = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            //DeliveryAddress original = new DeliveryAddress("Cairo", "Tahrir Street", 15);
 
-            DeliveryAddress copy = original;        
-            copy.Street = "Makram Ebeid Street";  
-            copy.BuildingNumber = 20;
+            //DeliveryAddress copy = original;        
+            //copy.Street = "Makram Ebeid Street";  
+            //copy.BuildingNumber = 20;
 
-            Console.WriteLine($"Original Address: {original.GetFullAddress()}");
-            Console.WriteLine($"Copied Address: {copy.GetFullAddress()}");
+            //Console.WriteLine($"Original Address: {original.GetFullAddress()}");
+            //Console.WriteLine($"Copied Address: {copy.GetFullAddress()}");
 
+            #endregion
+            #region Question 02
+            //Ceate a Shipment struct
+            DeliveryAddress address = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            Shipment s = new Shipment("SH-101", "Laptop", 3, 100, address);
+
+            s.Weight = -5;              
+            s.UpdateDeliveryFee(-10);   
+            s.PrintShipment();          
             #endregion
         }
     }
